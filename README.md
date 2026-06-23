@@ -2,13 +2,13 @@
 
 A **local** meeting recorder for macOS. It records your meeting (system audio + your mic),
 transcribes it on-device with Whisper, summarizes it with Claude, and writes a clean
-Markdown note into your Obsidian vault. Audio never leaves your machine — only the
+Markdown note. Audio never leaves your machine — only the
 transcript text is sent to Claude for the summary.
 
 - 🎙️ Records **system audio** (what you hear) **and your microphone** together
 - 📝 On-device transcription (Apple-Silicon GPU via MLX Whisper) — no audio uploaded
 - 🧠 AI summary (Claude by default; local Ollama or OpenAI optional)
-- 🗂️ Output as an **Obsidian Markdown** note + raw transcript
+- 🗂️ Output as a ** Markdown** note + raw transcript
 - 👥 Speaker labels out of the box (**Me** / **Remote**); full multi-speaker diarization optional
 
 ---
@@ -91,7 +91,7 @@ ask for attendee names (used to label speakers) — just press Enter to skip.
 
 ## Output
 
-After a meeting you get, inside your Obsidian vault (`~/obsidian/LocalScribe/meetings/` by default):
+After a meeting you get, inside your designated folder (e.g., (`~/obsidian/LocalScribe/meetings/` by default)):
 
 - `YYYY-MM-DD_HH-MM_<title>.md` — the summarized meeting note (action items, decisions, summary)
 - `..._transcript.txt` — the full raw transcript
@@ -108,11 +108,11 @@ most likely want to change:
 
 ```yaml
 obsidian:
-  vault_path: ~/obsidian/                 # ← point this at YOUR Obsidian vault
+  vault_path: ~/obsidian/                 # ← point this at YOUR folder
   meetings_dir: LocalScribe/meetings/   # subfolder for notes
 
 diarization:
-  owner_name: "Hyunwoo"                   # ← change to YOUR name (labels your mic channel)
+  owner_name: "JohnDoe"                   # ← change to YOUR name (labels your mic channel)
 
 transcription:
   model: mlx-community/whisper-large-v3-turbo   # turbo = fast; large-v3 = slightly more accurate
