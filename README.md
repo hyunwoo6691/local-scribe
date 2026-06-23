@@ -8,7 +8,7 @@ transcript text is sent to Claude for the summary.
 - 🎙️ Records **system audio** (what you hear) **and your microphone** together
 - 📝 On-device transcription (Apple-Silicon GPU via MLX Whisper) — no audio uploaded
 - 🧠 AI summary (Claude by default; local Ollama or OpenAI optional)
-- 🗂️ Output as a ** Markdown** note + raw transcript
+- 🗂️ Output as a **Markdown** note + raw transcript
 - 👥 Speaker labels out of the box (**Me** / **Remote**); full multi-speaker diarization optional
 
 ---
