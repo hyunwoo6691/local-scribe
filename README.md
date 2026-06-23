@@ -30,7 +30,7 @@ transcript text is sent to Claude for the summary.
 
 ```bash
 # 1. Get the code
-git clone <YOUR_REPO_URL> localscribe
+git clone https://github.com/hyunwoo6691/local-scribe.git localscribe
 cd localscribe
 
 # 2. Create the virtual environment (the name must be exactly "localscribe-env")
