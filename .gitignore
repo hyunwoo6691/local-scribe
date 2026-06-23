@@ -1,0 +1,53 @@
+# Secrets
+.env
+*.key
+
+# Personal config (each user copies config.yaml.example -> config.yaml).
+# The template config.yaml.example IS tracked.
+config.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Virtualenvs (match real dirs AND the local symlink — no trailing slash)
+localscribe-env
+meetingscribe-env
+venv/
+.venv/
+
+# Build artifacts
+build/
+dist/
+
+# Runtime data (personal recordings / voice profiles)
+recordings/
+localscribe/profiles/
+
+# OS / editor
+.DS_Store
+.claude/
+.vscode/
+
+# --- CLI-only distribution: exclude the GUI / .app packaging ---
+# This repo ships the terminal (CLI) version only. The PySide6 menubar app and
+# its py2app packaging are intentionally not published here.
+localscribe/gui/
+setup.py
+scripts/build_dmg.sh
+MeetingScribe.icns
+logo_draft.png
+logo_draft.svg
+
+# Built Swift helper binary — built locally by setup.sh (don't commit binaries)
+audio_helper/audio_capture
+
+# Internal planning / progress notes (not for end users)
+PROGRESS.md
+meetingscribe-claude-code-prompt_1.md
+meetingscribe-gui-claude-code-prompt.md
+
+tests/

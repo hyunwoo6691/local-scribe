@@ -1,0 +1,57 @@
+# LocalScribe configuration — copy to config.yaml and edit for your setup.
+# (setup.sh copies this to config.yaml automatically on first run if it's missing.)
+
+audio:
+  sample_rate: 16000
+  chunk_seconds: 3.0             # legacy granularity hint (recorder emits 0.1s blocks)
+  mic_device: "default"          # use the OS default input (System Settings → Sound → Input). Note: the built-in mic is disabled in clamshell mode.
+  # Recording is STEREO: left = system audio (Remote), right = mic (Me).
+  # Each channel is transcribed separately and merged — handles overlapping speech.
+  helper_path: ./audio_helper/audio_capture   # Swift system-audio binary
+  recordings_dir: ./recordings/  # where raw .wav recordings are stored
+  keep_recording: true           # keep the .wav after the note is written (false = delete)
+
+transcription:
+  engine: mlx                     # MLX Whisper on Apple Silicon GPU (batch, at end-of-meeting)
+  model: mlx-community/whisper-large-v3-turbo   # faster on Apple Silicon; large-v3-mlx is slower but slightly more accurate
+  language: auto
+  # Optional glossary that biases Whisper toward terms you say often (names, acronyms,
+  # product/company names). Leave empty, or fill in your own — e.g.:
+  #   "Domain terms: ProductX, Acme Corp, API, gRPC, Kubernetes, OKR."
+  initial_prompt: ""
+
+diarization:
+  enabled: false                  # legacy realtime flag (unused; batch diarization runs at end-of-meeting)
+  hf_token: ""                    # HuggingFace token for pyannote; leave blank to use HUGGINGFACE_TOKEN from .env
+  owner_name: "Your Name"         # you (the mic/"Me" channel); excluded from remote speaker IDs, shown on your own turns. Override with --me.
+  speaker_tolerance: 2            # allow entered-attendee-count ± this many speakers in diarization
+  min_speakers: 2                 # (legacy realtime flag; batch uses speaker_tolerance instead)
+  max_speakers: 6
+  speaker_id:
+    enabled: false                # experimental voice-fingerprint speaker ID (off)
+    threshold: 0.75
+    profiles_dir: ./profiles/
+
+summarization:
+  provider: claude                # claude | ollama | openai
+  claude:
+    model: claude-haiku-4-5-20251001
+    # model: claude-sonnet-4-6    # uncomment for important meetings (more capable, pricier)
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1:8b
+  openai:
+    model: gpt-4o-mini
+  max_tokens: 8192
+  rules_file: ~/obsidian/LocalScribe/summary_rules.md
+
+obsidian:
+  vault_path: ~/obsidian/                 # ← point this at YOUR Obsidian vault
+  meetings_dir: LocalScribe/meetings/     # subfolder for notes
+
+output:
+  targets: [obsidian]             # obsidian | notion | [obsidian, notion]
+  notion:                         # only used when "notion" is in targets
+    parent_type: database         # database | page
+    parent_id: ""                 # target DB/page ID
+    # token: via env NOTION_TOKEN

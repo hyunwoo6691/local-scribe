@@ -1,0 +1,28 @@
+# LocalScribe — CLI dependencies (macOS, Apple Silicon)
+
+# --- Audio capture ---
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.10.0          # mic resampling to 16 kHz
+
+# --- Transcription (on-device, Apple Silicon GPU) ---
+mlx-whisper>=0.4.0
+
+# --- Speaker diarization ---
+# Separates multiple remote speakers. Pulls in PyTorch (~2 GB), so this is the heavy
+# part of the install. At runtime it needs a HuggingFace token; without one it is
+# skipped automatically and you still get Me / Remote channel labels.
+pyannote.audio>=3.1.0
+speechbrain>=1.0.0
+
+# --- Summarization ---
+anthropic>=0.25.0      # Claude (default provider)
+openai>=1.0.0          # OpenAI provider (optional; the Ollama provider needs no package)
+
+# --- Output ---
+notion-client>=2.0.0   # Notion output target (optional; Obsidian needs no package)
+
+# --- Utils ---
+pyyaml>=6.0
+rich>=13.0.0
+python-dotenv>=1.0.0
